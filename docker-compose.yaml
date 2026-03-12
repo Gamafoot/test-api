@@ -5,7 +5,7 @@ services:
     container_name: test-api
     environment:
       - API_HOST=0.0.0.0
-      - API_PORT=8001
+      - API_PORT=8000
 
       - DB_DSN=postgres://postgres:pass@postgres:5432/postgres?sslmode=disable
       - DB_LOG_LEVEL=info
@@ -13,7 +13,7 @@ services:
       - LOGGER_LEVEL=info
       - LOGGER_FOLDER=logs
     ports:
-      - "8000:8001"
+      - "8000:8000"
     depends_on:
       - postgres
     networks:
@@ -27,7 +27,7 @@ services:
       - POSTGRES_PASSWORD=pass
       - POSTGRES_DB=postgres
     ports:
-      - "5434:5432"
+      - "5433:5432"
     networks:
       - app_net
 
