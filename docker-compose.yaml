@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    image: test-api
+    container_name: test-api
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8001
+
+      - DB_DSN=postgres://postgres:pass@postgres:5432/postgres?sslmode=disable
+      - DB_LOG_LEVEL=info
+
+      - LOGGER_LEVEL=info
+      - LOGGER_FOLDER=logs
+    ports:
+      - "8000:8001"
+    depends_on:
+      - postgres
+    networks:
+      - app_net
+  
+  postgres:
+    container_name: pg-test-api
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=pass
+      - POSTGRES_DB=postgres
+    ports:
+      - "5434:5432"
+    networks:
+      - app_net
+
+networks:
+  app_net:
+    driver: bridge

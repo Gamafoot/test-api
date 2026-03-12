@@ -1,0 +1,14 @@
+with-expecter: true
+inpackage: false
+outpkg: mocks
+dir: "{{.InterfaceDir}}/mocks"
+filename: "{{.InterfaceName}}.go"
+mockname: "{{.InterfaceName}}Mock"
+
+packages:
+  suscord/internal/domain/storage:
+    config:
+      all: true
+  suscord/internal/service:
+    config:
+      all: true

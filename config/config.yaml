@@ -1,0 +1,10 @@
+server:
+  port: 8000
+
+database:
+  dsn: postgres://postgres:pass@localhost:5432/postgres
+  log_level: info
+
+logger:
+  level: info
+  folder: ./logs
